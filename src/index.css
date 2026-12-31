@@ -1,0 +1,2449 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Permanent+Marker&family=Caveat:wght@400;600;700&family=Special+Elite&family=Oswald:wght@500;600;700&family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&family=Cinzel:wght@600;700;800;900&family=Fira+Code:wght@400;500;600;700&family=Alex+Brush&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="parchment-dark"], [data-theme="parchment-dark"] *, [data-theme="blueprint"], [data-theme="blueprint"] *, [data-theme="synthwave"], [data-theme="synthwave"] *, [data-theme="crimson"], [data-theme="crimson"] *, [data-theme="cosmic"], [data-theme="cosmic"] *, [data-theme="cyberpunk"], [data-theme="cyberpunk"] *, [data-theme="pixel"], [data-theme="pixel"] *, [data-theme="emerald"], [data-theme="emerald"] *, [data-theme="luxury"], [data-theme="luxury"] *, [data-theme="floodlight-navy"], [data-theme="floodlight-navy"] *, [data-theme="golden-boot"], [data-theme="golden-boot"] *, [data-theme="carbon-oled"], [data-theme="carbon-oled"] *, [data-theme="midnight-forest"], [data-theme="midnight-forest"] *, .dark, .dark *));
+
+/* High-contrast ink legibility on all light themes */
+:root:not([data-theme]) :where(.paper-bg, .paper-darker),
+[data-theme="paper"] :where(.paper-bg, .paper-darker),
+[data-theme="gazette"] :where(.paper-bg, .paper-darker),
+[data-theme="frost"] :where(.paper-bg, .paper-darker),
+[data-theme="pitch-turf"] :where(.paper-bg, .paper-darker),
+[data-theme="alabaster"] :where(.paper-bg, .paper-darker),
+[data-theme="sepia-ledger"] :where(.paper-bg, .paper-darker),
+[data-theme="chalk-white"] :where(.paper-bg, .paper-darker),
+[data-theme="stadium-sky"] :where(.paper-bg, .paper-darker),
+[data-theme="academy-sage"] :where(.paper-bg, .paper-darker),
+[data-theme="pavilion-claret"] :where(.paper-bg, .paper-darker),
+[data-theme="linen-morning"] :where(.paper-bg, .paper-darker),
+[data-theme="nordic-mist"] :where(.paper-bg, .paper-darker),
+[data-theme="sunlit-matchday"] :where(.paper-bg, .paper-darker) {
+  & .text-emerald-300,
+  & .text-emerald-400 {
+    color: #065f46;
+  }
+  & .text-teal-300,
+  & .text-teal-400 {
+    color: #0f766e;
+  }
+  & .text-amber-300,
+  & .text-amber-400 {
+    color: #92400e;
+  }
+  & .text-yellow-300,
+  & .text-yellow-400 {
+    color: #854d0e;
+  }
+  & .text-sky-300,
+  & .text-sky-400 {
+    color: #075985;
+  }
+  & .text-cyan-300,
+  & .text-cyan-400 {
+    color: #155e75;
+  }
+  & .text-indigo-300,
+  & .text-indigo-400 {
+    color: #3730a3;
+  }
+  & .text-purple-300,
+  & .text-purple-400 {
+    color: #5b21b6;
+  }
+  & .text-rose-300,
+  & .text-rose-400 {
+    color: #9f1239;
+  }
+  & .text-pink-300,
+  & .text-pink-400 {
+    color: #9d174d;
+  }
+  & .text-orange-300,
+  & .text-orange-400 {
+    color: #9a3412;
+  }
+}
+
+@layer base {
+  /* 1. Vintage Paper (Default) - Warm Ivory & Ruled Scout Dossier Ledger */
+  :root, [data-theme="paper"] {
+    --bg-primary: #fbf8f1;
+    --bg-secondary: #f3ece0;
+    --bg-tertiary: #e8decb;
+    --bg-quaternary: #dcd0ba;
+    
+    --text-primary: #181411;
+    --text-secondary: #2e261f;
+    --text-tertiary: #4a3e33;
+    --text-muted: #665747;
+    --text-faint: #8a7864;
+    
+    --border-color: #c9bba4;
+    --theme-accent: #b45309;
+    --theme-accent-secondary: #d97706;
+    --card-radius: 8px;
+    --btn-radius: 6px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 23h24v1H0z' fill='%238d7b67' fill-opacity='0.06'/%3E%3Ccircle cx='3' cy='3' r='0.55' fill='%236b5c4b' fill-opacity='0.05'/%3E%3C/svg%3E");
+    --font-theme-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Oswald", "Newsreader", ui-sans-serif, serif;
+    --font-theme-mono: "Special Elite", "JetBrains Mono", ui-monospace, monospace;
+    --font-theme-hand: "Caveat", "Alex Brush", cursive;
+    --font-theme-serif: "Newsreader", "Georgia", ui-serif, serif;
+  }
+
+  /* 2. Midnight Scholar - Antique Leather & Burnished Brass Manuscript */
+  [data-theme="parchment-dark"] {
+    --bg-primary: #14110f;
+    --bg-secondary: #1d1815;
+    --bg-tertiary: #28211c;
+    --bg-quaternary: #191411;
+    
+    --text-primary: #f6eedf;
+    --text-secondary: #e5d6ba;
+    --text-tertiary: #ccb48d;
+    --text-muted: #b09872;
+    --text-faint: #846f4f;
+    
+    --border-color: #4f3e2a;
+    --theme-accent: #e0912a;
+    --theme-accent-secondary: #f59e0b;
+    --card-radius: 8px;
+    --btn-radius: 6px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h1v1H0V0zm8 8h1v1H8V8zm0-8h1v1H8V0zM0 8h1v1H0V8z' fill='%23d97706' fill-opacity='0.04'/%3E%3C/svg%3E");
+    --font-theme-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Newsreader", "Cinzel", ui-serif, serif;
+    --font-theme-mono: "Fira Code", "JetBrains Mono", monospace;
+    --font-theme-hand: "Alex Brush", cursive;
+    --font-theme-serif: "Newsreader", "Georgia", serif;
+  }
+
+  /* 3. Press Gazette - Monochromatic Broadsheet & Halftone Newsprint */
+  [data-theme="gazette"] {
+    --bg-primary: #f6f6f3;
+    --bg-secondary: #ecece9;
+    --bg-tertiary: #e0e0e2;
+    --bg-quaternary: #d4d4d8;
+    
+    --text-primary: #09090b;
+    --text-secondary: #18181b;
+    --text-tertiary: #27272a;
+    --text-muted: #52525b;
+    --text-faint: #71717a;
+    
+    --border-color: #27272a;
+    --theme-accent: #18181b;
+    --theme-accent-secondary: #dc2626;
+    --card-radius: 0px;
+    --btn-radius: 0px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 8 8' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='0.6' fill='%2318181b' fill-opacity='0.045'/%3E%3C/svg%3E");
+    --font-theme-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Newsreader", "Oswald", serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Permanent Marker", cursive;
+    --font-theme-serif: "Newsreader", "Georgia", serif;
+  }
+
+  /* 4. Tactical Blueprint - Architectural Coaching Schematics & 28px Grid */
+  [data-theme="blueprint"] {
+    --bg-primary: #071324;
+    --bg-secondary: #0d1e36;
+    --bg-tertiary: #152d4e;
+    --bg-quaternary: #0a182c;
+    
+    --text-primary: #f0f9ff;
+    --text-secondary: #d0ebff;
+    --text-tertiary: #9fd5fb;
+    --text-muted: #82b1d4;
+    --text-faint: #5784a8;
+    
+    --border-color: #1f4b78;
+    --theme-accent: #38bdf8;
+    --theme-accent-secondary: #0ea5e9;
+    --card-radius: 4px;
+    --btn-radius: 4px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 0H0v28' fill='none' stroke='%2338bdf8' stroke-width='0.6' stroke-opacity='0.075'/%3E%3Ccircle cx='0' cy='0' r='1.1' fill='%2338bdf8' fill-opacity='0.14'/%3E%3C/svg%3E");
+    --font-theme-sans: "Space Grotesk", "Inter", sans-serif;
+    --font-theme-display: "Space Grotesk", sans-serif;
+    --font-theme-mono: "Fira Code", "JetBrains Mono", monospace;
+    --font-theme-hand: "Permanent Marker", cursive;
+    --font-theme-serif: "Space Grotesk", sans-serif;
+  }
+
+  /* 5. Twilight Studio - Late-Night Highlights & Horizon Grid */
+  [data-theme="synthwave"] {
+    --bg-primary: #110b1c;
+    --bg-secondary: #1b122b;
+    --bg-tertiary: #271a3f;
+    --bg-quaternary: #150e23;
+    
+    --text-primary: #faf5ff;
+    --text-secondary: #ebdcff;
+    --text-tertiary: #d4b8fa;
+    --text-muted: #ae93db;
+    --text-faint: #7d62ad;
+    
+    --border-color: #412763;
+    --theme-accent: #f472b6;
+    --theme-accent-secondary: #c084fc;
+    --card-radius: 10px;
+    --btn-radius: 8px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 23h24v1H0zM23 0v24h1V0z' fill='%23f472b6' fill-opacity='0.035'/%3E%3C/svg%3E");
+    --font-theme-sans: "Outfit", "Inter", sans-serif;
+    --font-theme-display: "Outfit", "Oswald", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Permanent Marker", cursive;
+    --font-theme-serif: "Outfit", sans-serif;
+  }
+
+  /* 6. Nordic Frost - Scandinavian Daylight Studio & 12px Rounded Slate */
+  [data-theme="frost"] {
+    --bg-primary: #f6f9fc;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e6eef6;
+    --bg-quaternary: #d2deeb;
+    
+    --text-primary: #0f172a;
+    --text-secondary: #1e293b;
+    --text-tertiary: #334155;
+    --text-muted: #4b5d73;
+    --text-faint: #6c7f96;
+    
+    --border-color: #c4d1e0;
+    --theme-accent: #0284c7;
+    --theme-accent-secondary: #0369a1;
+    --card-radius: 12px;
+    --btn-radius: 8px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='0.65' fill='%230284c7' fill-opacity='0.05'/%3E%3C/svg%3E");
+    --font-theme-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Outfit", "Oswald", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Caveat", cursive;
+    --font-theme-serif: "Newsreader", serif;
+  }
+
+  /* 7. Crimson Derby - Matchday Clubroom & Diagonal Pinstripe */
+  [data-theme="crimson"] {
+    --bg-primary: #14080b;
+    --bg-secondary: #200d12;
+    --bg-tertiary: #2f141b;
+    --bg-quaternary: #190a0e;
+    
+    --text-primary: #fff1f2;
+    --text-secondary: #fdd7dc;
+    --text-tertiary: #f4b3be;
+    --text-muted: #d694a0;
+    --text-faint: #9e5c68;
+    
+    --border-color: #541e29;
+    --theme-accent: #fb7185;
+    --theme-accent-secondary: #e11d48;
+    --card-radius: 6px;
+    --btn-radius: 5px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-3 3l6-6M0 12L12 0M9 15l6-6' stroke='%23fb7185' stroke-width='0.55' stroke-opacity='0.045'/%3E%3C/svg%3E");
+    --font-theme-sans: "Inter", "Outfit", sans-serif;
+    --font-theme-display: "Oswald", "Newsreader", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Permanent Marker", cursive;
+    --font-theme-serif: "Newsreader", serif;
+  }
+
+  /* 8. Obsidian Broadcast - European Night Matchday Desk */
+  [data-theme="cosmic"] {
+    --bg-primary: #090d16;
+    --bg-secondary: #111827;
+    --bg-tertiary: #1c263b;
+    --bg-quaternary: #0d1320;
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #e2e8f0;
+    --text-tertiary: #cbd5e1;
+    --text-muted: #98a8bf;
+    --text-faint: #677993;
+    
+    --border-color: #273452;
+    --theme-accent: #818cf8;
+    --theme-accent-secondary: #6366f1;
+    --card-radius: 10px;
+    --btn-radius: 7px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='16' height='8' viewBox='0 0 16 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 7h16v1H0z' fill='%23818cf8' fill-opacity='0.035'/%3E%3C/svg%3E");
+    --font-theme-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Space Grotesk", "Oswald", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Alex Brush", cursive;
+    --font-theme-serif: "Newsreader", serif;
+  }
+
+  /* 9. Carbon Telemetry - High-Contrast Performance Terminal */
+  [data-theme="cyberpunk"] {
+    --bg-primary: #090d0a;
+    --bg-secondary: #111713;
+    --bg-tertiary: #1a241d;
+    --bg-quaternary: #0d120e;
+    
+    --text-primary: #ecfdf5;
+    --text-secondary: #c6f6df;
+    --text-tertiary: #94e5be;
+    --text-muted: #76ba98;
+    --text-faint: #4a8366;
+    
+    --border-color: #214530;
+    --theme-accent: #10b981;
+    --theme-accent-secondary: #34d399;
+    --card-radius: 4px;
+    --btn-radius: 3px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='10' height='10' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='1.5' height='1.5' fill='%2310b981' fill-opacity='0.05'/%3E%3Crect x='5' y='5' width='1.5' height='1.5' fill='%2310b981' fill-opacity='0.05'/%3E%3C/svg%3E");
+    --font-theme-sans: "Space Grotesk", "Inter", sans-serif;
+    --font-theme-display: "Space Grotesk", "Oswald", sans-serif;
+    --font-theme-mono: "Fira Code", "JetBrains Mono", monospace;
+    --font-theme-hand: "Permanent Marker", cursive;
+    --font-theme-serif: "Space Grotesk", sans-serif;
+  }
+
+  /* 10. 8-Bit Console - 1990s Football Management Cartridge */
+  [data-theme="pixel"] {
+    --bg-primary: #0b160f;
+    --bg-secondary: #13251a;
+    --bg-tertiary: #1c3726;
+    --bg-quaternary: #0e1d14;
+    
+    --text-primary: #e2fde9;
+    --text-secondary: #b6f5c9;
+    --text-tertiary: #8be6a8;
+    --text-muted: #68bf86;
+    --text-faint: #3d8a5a;
+    
+    --border-color: #2f6f4e;
+    --theme-accent: #fde047;
+    --theme-accent-secondary: #4ade80;
+    --card-radius: 0px;
+    --btn-radius: 0px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 8 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h4v4H0V0zm4 4h4v4H4V4z' fill='%234ade80' fill-opacity='0.03'/%3E%3C/svg%3E");
+    --font-theme-sans: "Pixelify Sans", "JetBrains Mono", monospace;
+    --font-theme-display: "Press Start 2P", "Pixelify Sans", monospace;
+    --font-theme-mono: "JetBrains Mono", "Press Start 2P", monospace;
+    --font-theme-hand: "Pixelify Sans", monospace;
+    --font-theme-serif: "Pixelify Sans", monospace;
+  }
+
+  /* 11. Emerald Pitch - Matchday Turf Stripes & Chalk Lines */
+  [data-theme="emerald"] {
+    --bg-primary: #06150e;
+    --bg-secondary: #0c2217;
+    --bg-tertiary: #143424;
+    --bg-quaternary: #091b12;
+    
+    --text-primary: #f0fdf4;
+    --text-secondary: #dcfce7;
+    --text-tertiary: #a7e8c2;
+    --text-muted: #7fc49f;
+    --text-faint: #4d8f6e;
+    
+    --border-color: #1f4f36;
+    --theme-accent: #34d399;
+    --theme-accent-secondary: #10b981;
+    --card-radius: 10px;
+    --btn-radius: 7px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='36' height='36' viewBox='0 0 36 36' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='18' height='36' fill='%2334d399' fill-opacity='0.025'/%3E%3C/svg%3E");
+    --font-theme-sans: "Outfit", "Inter", sans-serif;
+    --font-theme-display: "Oswald", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Permanent Marker", cursive;
+    --font-theme-serif: "Newsreader", serif;
+  }
+
+  /* 12. Champions Gala - Zurich Ceremony & Engraved Gold Leaf */
+  [data-theme="luxury"] {
+    --bg-primary: #0b0b0e;
+    --bg-secondary: #141419;
+    --bg-tertiary: #202028;
+    --bg-quaternary: #0f0f13;
+    
+    --text-primary: #fafafa;
+    --text-secondary: #f2e8cf;
+    --text-tertiary: #d8c38c;
+    --text-muted: #b0a99b;
+    --text-faint: #78736a;
+    
+    --border-color: #544321;
+    --theme-accent: #eab308;
+    --theme-accent-secondary: #ca8a04;
+    --card-radius: 8px;
+    --btn-radius: 6px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 0l10 10-10 10L0 10z' fill='none' stroke='%23eab308' stroke-width='0.5' stroke-opacity='0.05'/%3E%3C/svg%3E");
+    --font-theme-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Cinzel", "Oswald", serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Great Vibes", cursive;
+    --font-theme-serif: "Cinzel", "Newsreader", serif;
+  }
+
+  /* 13. Pitch Turf - Daylight Matchday Lawn & Chalk Rules */
+  [data-theme="pitch-turf"] {
+    --bg-primary: #f2f7f3;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e2efe5;
+    --bg-quaternary: #cde3d3;
+
+    --text-primary: #0d2618;
+    --text-secondary: #1b3d29;
+    --text-tertiary: #2b593d;
+    --text-muted: #496e58;
+    --text-faint: #71947f;
+
+    --border-color: #bdd6c5;
+    --theme-accent: #15803d;
+    --theme-accent-secondary: #16a34a;
+    --card-radius: 10px;
+    --btn-radius: 8px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='20' height='40' fill='%2315803d' fill-opacity='0.022'/%3E%3C/svg%3E");
+    --font-theme-sans: "Plus Jakarta Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Oswald", "Plus Jakarta Sans", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Caveat", cursive;
+    --font-theme-serif: "Newsreader", serif;
+  }
+
+  /* 14. Floodlight Navy - Champions Night Stadium & Electric Sky */
+  [data-theme="floodlight-navy"] {
+    --bg-primary: #060f1f;
+    --bg-secondary: #0c1b33;
+    --bg-tertiary: #15294a;
+    --bg-quaternary: #091529;
+
+    --text-primary: #f0f7ff;
+    --text-secondary: #d5e6fa;
+    --text-tertiary: #aac9ec;
+    --text-muted: #84a8d0;
+    --text-faint: #557aa6;
+
+    --border-color: #1f3c63;
+    --theme-accent: #38bdf8;
+    --theme-accent-secondary: #0ea5e9;
+    --card-radius: 10px;
+    --btn-radius: 8px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='0.7' fill='%2338bdf8' fill-opacity='0.05'/%3E%3C/svg%3E");
+    --font-theme-sans: "Plus Jakarta Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Plus Jakarta Sans", "Outfit", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Alex Brush", cursive;
+    --font-theme-serif: "Newsreader", serif;
+  }
+
+  /* 15. Golden Boot - Award Night Obsidian & Burnished Gold */
+  [data-theme="golden-boot"] {
+    --bg-primary: #0b0a08;
+    --bg-secondary: #16130f;
+    --bg-tertiary: #231e17;
+    --bg-quaternary: #100e0b;
+
+    --text-primary: #fefce8;
+    --text-secondary: #f5ebd1;
+    --text-tertiary: #e0c994;
+    --text-muted: #b5a27a;
+    --text-faint: #7d6b4b;
+
+    --border-color: #4a3b1e;
+    --theme-accent: #f59e0b;
+    --theme-accent-secondary: #d97706;
+    --card-radius: 8px;
+    --btn-radius: 6px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='0.55' fill='%23f59e0b' fill-opacity='0.045'/%3E%3C/svg%3E");
+    --font-theme-sans: "DM Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Oswald", "Cinzel", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Great Vibes", cursive;
+    --font-theme-serif: "Newsreader", serif;
+  }
+
+  /* 16. Alabaster Studio - Surgical Daylight Editorial & Cobalt */
+  [data-theme="alabaster"] {
+    --bg-primary: #f4f5f7;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e8eaef;
+    --bg-quaternary: #d7dbe4;
+
+    --text-primary: #111827;
+    --text-secondary: #1f2937;
+    --text-tertiary: #374151;
+    --text-muted: #525d6e;
+    --text-faint: #7d8898;
+
+    --border-color: #cbd1dc;
+    --theme-accent: #2563eb;
+    --theme-accent-secondary: #1d4ed8;
+    --card-radius: 10px;
+    --btn-radius: 8px;
+    --paper-texture: none;
+    --font-theme-sans: "Plus Jakarta Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Plus Jakarta Sans", "Outfit", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Caveat", cursive;
+    --font-theme-serif: "Newsreader", serif;
+  }
+
+  /* 17. Sepia Ledger - Warm Archival Vellum & Walnut Ink */
+  [data-theme="sepia-ledger"] {
+    --bg-primary: #f5eee3;
+    --bg-secondary: #fbf7f0;
+    --bg-tertiary: #eadfcd;
+    --bg-quaternary: #dccbb2;
+
+    --text-primary: #231a12;
+    --text-secondary: #382b1f;
+    --text-tertiary: #524030;
+    --text-muted: #6c5743;
+    --text-faint: #927c66;
+
+    --border-color: #d6c5ad;
+    --theme-accent: #9a3412;
+    --theme-accent-secondary: #c2410c;
+    --card-radius: 8px;
+    --btn-radius: 6px;
+    --paper-texture: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%236f5a46' fill-opacity='0.045'/%3E%3C/svg%3E");
+    --font-theme-sans: "DM Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Newsreader", "Oswald", serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Caveat", cursive;
+    --font-theme-serif: "Newsreader", Georgia, serif;
+  }
+
+  /* 18. Carbon Black - True OLED Pitch-Black & High Contrast */
+  [data-theme="carbon-oled"] {
+    --bg-primary: #000000;
+    --bg-secondary: #0d0f12;
+    --bg-tertiary: #171b21;
+    --bg-quaternary: #07080a;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #e2e8f0;
+    --text-tertiary: #cbd5e1;
+    --text-muted: #98a6b9;
+    --text-faint: #67768c;
+
+    --border-color: #272c35;
+    --theme-accent: #22c55e;
+    --theme-accent-secondary: #16a34a;
+    --card-radius: 10px;
+    --btn-radius: 7px;
+    --paper-texture: none;
+    --font-theme-sans: "Plus Jakarta Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Plus Jakarta Sans", "Space Grotesk", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Alex Brush", cursive;
+    --font-theme-serif: "Newsreader", serif;
+  }
+
+  /* 19. Midnight Forest - Deep OLED Pine & Luminous Sage */
+  [data-theme="midnight-forest"] {
+    --bg-primary: #030a07;
+    --bg-secondary: #081610;
+    --bg-tertiary: #10261d;
+    --bg-quaternary: #050f0b;
+
+    --text-primary: #ecfdf5;
+    --text-secondary: #d1fae5;
+    --text-tertiary: #a7f3d0;
+    --text-muted: #78cfa7;
+    --text-faint: #468a6c;
+
+    --border-color: #1b3b2c;
+    --theme-accent: #34d399;
+    --theme-accent-secondary: #10b981;
+    --card-radius: 10px;
+    --btn-radius: 7px;
+    --paper-texture: none;
+    --font-theme-sans: "DM Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Plus Jakarta Sans", "Outfit", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Caveat", cursive;
+    --font-theme-serif: "Newsreader", serif;
+  }
+
+  /* 20. Chalkboard White - Pure High-Key Daylight & Carbon Ink */
+  [data-theme="chalk-white"] {
+    --bg-primary: #f6f7f9;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #eceff4;
+    --bg-quaternary: #e2e6ee;
+
+    --text-primary: #0f172a;
+    --text-secondary: #1e293b;
+    --text-tertiary: #334155;
+    --text-muted: #526075;
+    --text-faint: #7c8aa0;
+
+    --border-color: #dde1e8;
+    --theme-accent: #4338ca;
+    --theme-accent-secondary: #3730a3;
+    --card-radius: 10px;
+    --btn-radius: 7px;
+    --paper-texture: none;
+    --font-theme-sans: "Plus Jakarta Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Plus Jakarta Sans", "Space Grotesk", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Alex Brush", cursive;
+    --font-theme-serif: "Newsreader", serif;
+  }
+
+  /* 21. Stadium Sky - Clear Matchday Azure & Crisp White */
+  [data-theme="stadium-sky"] {
+    --bg-primary: #eff5fb;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e3eef8;
+    --bg-quaternary: #d5e5f4;
+
+    --text-primary: #0f2544;
+    --text-secondary: #1b365d;
+    --text-tertiary: #2d4c77;
+    --text-muted: #4b698f;
+    --text-faint: #728db0;
+
+    --border-color: #cbdbe9;
+    --theme-accent: #0284c7;
+    --theme-accent-secondary: #0369a1;
+    --card-radius: 10px;
+    --btn-radius: 7px;
+    --paper-texture: none;
+    --font-theme-sans: "Plus Jakarta Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Plus Jakarta Sans", "Outfit", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Caveat", cursive;
+    --font-theme-serif: "Newsreader", serif;
+  }
+
+  /* 22. Academy Sage - Botanical Training Ground Daylight */
+  [data-theme="academy-sage"] {
+    --bg-primary: #f2f6f3;
+    --bg-secondary: #fafdfb;
+    --bg-tertiary: #e5efe8;
+    --bg-quaternary: #d7e6dc;
+
+    --text-primary: #12261c;
+    --text-secondary: #1e3b2c;
+    --text-tertiary: #2e5240;
+    --text-muted: #4b6e5c;
+    --text-faint: #719180;
+
+    --border-color: #c8d9cd;
+    --theme-accent: #047857;
+    --theme-accent-secondary: #065f46;
+    --card-radius: 10px;
+    --btn-radius: 7px;
+    --paper-texture: none;
+    --font-theme-sans: "DM Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Plus Jakarta Sans", "DM Sans", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Caveat", cursive;
+    --font-theme-serif: "Newsreader", serif;
+  }
+
+  /* 23. Pavilion Claret - Heritage Members Stand & Regal Claret */
+  [data-theme="pavilion-claret"] {
+    --bg-primary: #f8f4f5;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f0e7ea;
+    --bg-quaternary: #e6d9de;
+
+    --text-primary: #23151a;
+    --text-secondary: #39232b;
+    --text-tertiary: #523640;
+    --text-muted: #6e505a;
+    --text-faint: #92747f;
+
+    --border-color: #e1d3d7;
+    --theme-accent: #9f1239;
+    --theme-accent-secondary: #881337;
+    --card-radius: 8px;
+    --btn-radius: 6px;
+    --paper-texture: none;
+    --font-theme-sans: "DM Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Newsreader", Georgia, serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Alex Brush", cursive;
+    --font-theme-serif: "Newsreader", Georgia, serif;
+  }
+
+  /* 24. Linen Daylight - Warm Architectural Limestone & Bronze */
+  [data-theme="linen-morning"] {
+    --bg-primary: #f5f3ee;
+    --bg-secondary: #fdfcf9;
+    --bg-tertiary: #ece8df;
+    --bg-quaternary: #e2ddd2;
+
+    --text-primary: #1e1b18;
+    --text-secondary: #332e28;
+    --text-tertiary: #4c453d;
+    --text-muted: #6a6157;
+    --text-faint: #8e8478;
+
+    --border-color: #dcd6ca;
+    --theme-accent: #b45309;
+    --theme-accent-secondary: #92400e;
+    --card-radius: 8px;
+    --btn-radius: 6px;
+    --paper-texture: none;
+    --font-theme-sans: "DM Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Newsreader", Georgia, serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Caveat", cursive;
+    --font-theme-serif: "Newsreader", Georgia, serif;
+  }
+
+  /* 25. Nordic Mist - Glacier Silver & Deep Coastal Teal */
+  [data-theme="nordic-mist"] {
+    --bg-primary: #f2f5f7;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e6edf1;
+    --bg-quaternary: #d9e4ea;
+
+    --text-primary: #13202c;
+    --text-secondary: #223546;
+    --text-tertiary: #364e62;
+    --text-muted: #526c80;
+    --text-faint: #7890a3;
+
+    --border-color: #d0dce2;
+    --theme-accent: #0f766e;
+    --theme-accent-secondary: #115e59;
+    --card-radius: 10px;
+    --btn-radius: 7px;
+    --paper-texture: none;
+    --font-theme-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Plus Jakarta Sans", "Space Grotesk", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Alex Brush", cursive;
+    --font-theme-serif: "Newsreader", serif;
+  }
+
+  /* 26. Sunlit Matchday - Mediterranean Limestone & Royal Blue */
+  [data-theme="sunlit-matchday"] {
+    --bg-primary: #f7f5f0;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #eeebe2;
+    --bg-quaternary: #e3dfd3;
+
+    --text-primary: #162033;
+    --text-secondary: #24324c;
+    --text-tertiary: #394a68;
+    --text-muted: #576885;
+    --text-faint: #7e8da8;
+
+    --border-color: #dbd7cd;
+    --theme-accent: #1d4ed8;
+    --theme-accent-secondary: #1e40af;
+    --card-radius: 8px;
+    --btn-radius: 6px;
+    --paper-texture: none;
+    --font-theme-sans: "DM Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-theme-display: "Oswald", "Plus Jakarta Sans", sans-serif;
+    --font-theme-mono: "JetBrains Mono", monospace;
+    --font-theme-hand: "Caveat", cursive;
+    --font-theme-serif: "Newsreader", serif;
+  }
+}
+
+/* --- Theme-Specific Typography, Card Geometry, Borders & Surface Depth --- */
+
+:root,
+[data-theme] {
+  font-family: var(--font-theme-sans);
+  color-scheme: light;
+  --accent-primary: var(--theme-accent);
+  --accent-secondary: var(--theme-accent-secondary);
+  --accent-foreground: #ffffff;
+  --surface-color: var(--bg-secondary);
+  --paper-darker: var(--bg-secondary);
+  --bg-darker: var(--bg-secondary);
+}
+
+[data-theme="parchment-dark"],
+[data-theme="blueprint"],
+[data-theme="synthwave"],
+[data-theme="crimson"],
+[data-theme="cosmic"],
+[data-theme="cyberpunk"],
+[data-theme="pixel"],
+[data-theme="emerald"],
+[data-theme="luxury"],
+[data-theme="floodlight-navy"],
+[data-theme="golden-boot"],
+[data-theme="carbon-oled"],
+[data-theme="midnight-forest"] {
+  color-scheme: dark;
+  --accent-foreground: #09090b;
+}
+
+/* Clean solid canvas & smooth theme switching (no full-viewport tiled SVG repaints) */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.18s ease;
+}
+
+/* Clean accessible focus rings tinted by active theme accent */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
+}
+
+[data-theme] h1,
+[data-theme] h2,
+[data-theme] h3,
+[data-theme] h4,
+[data-theme] h5,
+[data-theme] h6,
+[data-theme] .font-display {
+  font-family: var(--font-theme-display) !important;
+  letter-spacing: -0.01em;
+  text-shadow: none !important;
+}
+
+[data-theme="luxury"] h1,
+[data-theme="luxury"] h2,
+[data-theme="luxury"] .font-display {
+  letter-spacing: 0.03em;
+}
+
+[data-theme="pixel"] h1,
+[data-theme="pixel"] h2,
+[data-theme="pixel"] .font-display {
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+[data-theme] .font-mono {
+  font-family: var(--font-theme-mono) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme] .font-hand {
+  font-family: var(--font-theme-hand) !important;
+}
+
+/* Refined Structural Card & Control Rules — Crisp Razor Hairlines & Sharp Shadows */
+[data-theme] .paper-bg {
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border-radius: var(--card-radius, 8px);
+}
+
+[data-theme] .paper-darker {
+  border: 1px solid var(--border-color);
+  border-radius: var(--btn-radius, 6px);
+}
+
+/* Interactive buttons/links using paper-bg stay crisp, compact & sharp across all 19 themes */
+[data-theme] :where(button, a, input, select).paper-bg {
+  border-radius: var(--btn-radius, 6px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme] :where(button, a).paper-bg:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--theme-accent) 60%, var(--border-color));
+}
+
+/* 1. Vintage Paper: Crisp archival stock with lightweight elevation */
+[data-theme="paper"] .paper-bg {
+  box-shadow: 0 1px 4px rgba(82, 66, 46, 0.08);
+}
+
+/* 2. Midnight Scholar: Rich dark archival elevation */
+[data-theme="parchment-dark"] .paper-bg {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+/* 3. Press Gazette: Sharp 0px broadsheet geometry + crisp ink frame & hard offset press shadow on panels */
+[data-theme="gazette"] .paper-bg {
+  border: 1.5px solid #27272a;
+  box-shadow: 2px 2px 0px rgba(9, 9, 11, 0.14);
+  border-radius: 0px !important;
+}
+[data-theme="gazette"] :where(button, a, input, select).paper-bg {
+  border-width: 1px;
+  box-shadow: 1px 1px 0px rgba(9, 9, 11, 0.12);
+}
+[data-theme="gazette"] .paper-darker,
+[data-theme="gazette"] button,
+[data-theme="gazette"] input,
+[data-theme="gazette"] select {
+  border-radius: 0px !important;
+}
+
+/* 4. Tactical Blueprint: Clean schematic elevation */
+[data-theme="blueprint"] .paper-bg {
+  box-shadow: 0 2px 6px rgba(2, 16, 36, 0.32);
+}
+
+/* 5. Nordic Frost: Soft Scandinavian studio daylight elevation */
+[data-theme="frost"] .paper-bg {
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+}
+
+/* 6. Obsidian Broadcast: Deep European broadcast slate */
+[data-theme="cosmic"] .paper-bg {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.34);
+}
+
+/* 7. Champions Gala: Ceremonial onyx panel */
+[data-theme="luxury"] .paper-bg {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38);
+}
+
+/* 8. Emerald Pitch: Clean touchline slate depth */
+[data-theme="emerald"] .paper-bg {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+/* 9. Crimson Derby: Deep clubroom claret */
+[data-theme="crimson"] .paper-bg {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+}
+
+/* 10. Carbon Telemetry: Matte carbon panel */
+[data-theme="cyberpunk"] .paper-bg {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.36);
+}
+
+/* 11. 8-Bit Console: 0px pixel geometry + stepped retro cartridge shadow */
+[data-theme="pixel"] .paper-bg {
+  border: 2px solid #3c8c62;
+  box-shadow: 2px 2px 0px #14532d;
+  border-radius: 0px !important;
+}
+[data-theme="pixel"] :where(button, a, input, select).paper-bg {
+  border-width: 1.5px;
+  box-shadow: 1.5px 1.5px 0px #14532d;
+}
+[data-theme="pixel"] .paper-darker,
+[data-theme="pixel"] button,
+[data-theme="pixel"] input,
+[data-theme="pixel"] select,
+[data-theme="pixel"] textarea {
+  border-radius: 0px !important;
+}
+
+/* 12. Twilight Studio: Plum broadcast card */
+[data-theme="synthwave"] .paper-bg {
+  box-shadow: 0 2px 6px rgba(10, 5, 20, 0.36);
+}
+
+/* 13–19. Club, Editorial Daylight & OLED Themes */
+[data-theme="pitch-turf"] .paper-bg {
+  box-shadow: 0 1px 4px rgba(13, 38, 24, 0.055);
+}
+
+[data-theme="floodlight-navy"] .paper-bg {
+  box-shadow: 0 2px 6px rgba(2, 8, 23, 0.34);
+}
+
+[data-theme="golden-boot"] .paper-bg {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.36);
+}
+
+[data-theme="alabaster"] .paper-bg {
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.045);
+}
+
+[data-theme="sepia-ledger"] .paper-bg {
+  box-shadow: 0 1px 4px rgba(35, 26, 18, 0.055);
+}
+
+[data-theme="carbon-oled"] .paper-bg {
+  box-shadow: none;
+}
+
+[data-theme="midnight-forest"] .paper-bg {
+  box-shadow: none;
+}
+
+/* 20–26. Curated Light Editions */
+[data-theme="chalk-white"] .paper-bg,
+[data-theme="nordic-mist"] .paper-bg {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.045);
+}
+
+[data-theme="stadium-sky"] .paper-bg {
+  box-shadow: 0 1px 4px rgba(15, 37, 68, 0.05);
+}
+
+[data-theme="academy-sage"] .paper-bg {
+  box-shadow: 0 1px 4px rgba(18, 38, 28, 0.05);
+}
+
+[data-theme="pavilion-claret"] .paper-bg {
+  box-shadow: 0 1px 4px rgba(35, 21, 26, 0.055);
+}
+
+[data-theme="linen-morning"] .paper-bg,
+[data-theme="sunlit-matchday"] .paper-bg {
+  box-shadow: 0 1px 4px rgba(30, 27, 24, 0.05);
+}
+
+
+@theme {
+  --color-theme-bg-primary: var(--bg-primary);
+  --color-theme-bg-secondary: var(--bg-secondary);
+  --color-theme-bg-tertiary: var(--bg-tertiary);
+  --color-theme-bg-quaternary: var(--bg-quaternary);
+  
+  --color-theme-text-primary: var(--text-primary);
+  --color-theme-text-secondary: var(--text-secondary);
+  --color-theme-text-tertiary: var(--text-tertiary);
+  --color-theme-text-muted: var(--text-muted);
+  --color-theme-text-faint: var(--text-faint);
+  
+  --color-theme-border: var(--border-color);
+
+  --font-sans: var(--font-theme-sans);
+  --font-display: var(--font-theme-display);
+  --font-mono: var(--font-theme-mono);
+  --font-hand: var(--font-theme-hand);
+  --font-serif: var(--font-theme-serif);
+
+  --animate-shimmer: shimmer 3s infinite linear;
+
+  @keyframes shimmer {
+    0% {
+      background-position: 100% 100%;
+    }
+    100% {
+      background-position: -100% -100%;
+    }
+  }
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: default;
+  }
+
+  input, textarea {
+    user-select: auto;
+    -webkit-user-select: auto;
+    cursor: text;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  /* Crisp, Reliable Native OS Cursors Across All Themes */
+  a,
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  summary,
+  label[for],
+  .cursor-pointer {
+    cursor: pointer;
+  }
+
+  input[type="range"]:not(:disabled) {
+    cursor: grab;
+  }
+
+  input[type="range"]:not(:disabled):active {
+    cursor: grabbing;
+  }
+
+  button:disabled,
+  [aria-disabled="true"],
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Instant Hardware-Rendered Football Manager & System Cursors (handled dynamically when CustomCursor active) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Unified, High-Visibility Theme-Aware Scrollbars */
+/* Keep standard scrollbar-width fallback only where ::-webkit-scrollbar isn't supported so Chromium supports custom scrollbar styling + custom cursors */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) var(--bg-secondary);
+  }
+  .custom-scrollbar,
+  .tab-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+  border: 2px solid var(--bg-secondary);
+  min-width: 36px;
+  min-height: 36px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-accent);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.custom-scrollbar {
+  -webkit-overflow-scrolling: touch;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 9999px;
+  margin: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+  min-width: 32px;
+  min-height: 32px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-accent);
+}
+
+.tab-scrollbar {
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab-scrollbar::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+
+.tab-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tab-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+}
+
+.tab-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-accent);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Era Visual Effects (Compositor-Friendly — zero ancestor filter() or continuous full-screen animations that stall scrolling) */
+.effect-black-and-white {
+  position: relative;
+}
+
+.effect-black-and-white::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28, 25, 23, 0.08) 0%, rgba(28, 25, 23, 0.04) 50%, rgba(28, 25, 23, 0.1) 100%);
+  pointer-events: none;
+  z-index: 9994;
+}
+
+.effect-vintage-colors {
+  position: relative;
+}
+
+.effect-vintage-colors::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(120, 84, 38, 0.07) 0%, rgba(120, 84, 38, 0.03) 50%, rgba(92, 62, 26, 0.08) 100%);
+  pointer-events: none;
+  z-index: 9994;
+}
+
+.effect-crt::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.035) 50%);
+  z-index: 9999;
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+.effect-film-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 60%, rgba(0, 0, 0, 0.18) 150%);
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.effect-tv-static::before {
+  content: " ";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, rgba(0,0,0,0.015) 0px, rgba(0,0,0,0.015) 2px, transparent 2px, transparent 4px);
+  z-index: 9997;
+  pointer-events: none;
+}
+
+.effect-vhs-tracking::after {
+  content: " ";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 44%, rgba(255,255,255,0.018) 50%, transparent 56%);
+  pointer-events: none;
+  z-index: 9996;
+}
+
+.effect-tv-glitch {
+  /* Static lightweight marker — avoids forcing opacity compositing layers around scrollports */
+}
+
+.effect-tv-roll::after {
+  content: " ";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 46%, rgba(255,255,255,0.02) 50%, transparent 54%);
+  pointer-events: none;
+  z-index: 9996;
+}
+
+.era-font-retro {
+  font-family: 'Courier New', Courier, monospace !important;
+}
+
+.era-font-newspaper {
+  font-family: 'Georgia', serif !important;
+}
+
+
+
+/* --- Paper UI Aesthetic Classes --- */
+@layer components {
+  .paper-bg {
+    position: relative;
+  }
+}
+
+@utility paper-bg {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+@utility paper-darker {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+@layer utilities {
+  #main-scroll-container {
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    will-change: scroll-position;
+    overflow-anchor: none;
+  }
+
+  .scroll-gpu-layer {
+    contain: layout style;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    will-change: scroll-position;
+    overflow-anchor: none;
+  }
+
+  .table-paint-contain {
+    contain: layout style paint;
+  }
+  
+  .sticky-note {
+    background-color: #fef08a;
+    background-image: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(0,0,0,0.03) 100%);
+    color: #1a1a1a;
+    box-shadow: 2px 4px 10px rgba(0,0,0,0.15);
+  }
+  
+  .stamp-red {
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    background-color: rgba(220, 38, 38, 0.08);
+    color: #dc2626;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .stamp-green {
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    background-color: rgba(16, 185, 129, 0.08);
+    color: #059669;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .stamp-blue {
+    border: 1px solid rgba(37, 99, 235, 0.35);
+    background-color: rgba(37, 99, 235, 0.08);
+    color: #2563eb;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .editorial-card {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .editorial-shell {
+    width: 100%;
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .stamp-gold {
+    border: 3px solid #b45309;
+    color: #b45309;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 2px 6px;
+    border-radius: 2px;
+    transform: rotate(1deg);
+    opacity: 0.8;
+    display: inline-block;
+    background: transparent;
+  }
+
+  .pen-blue {
+    color: #1e3a8a;
+    font-family: var(--font-hand);
+  }
+  
+  .pen-red {
+    color: #b91c1c;
+    font-family: var(--font-hand);
+  }
+  
+  .pen-black {
+    color: #171717;
+    font-family: var(--font-hand);
+  }
+
+  .typewriter-text {
+    font-family: var(--font-mono);
+  }
+
+  .paper-clip {
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    width: 16px;
+    height: 40px;
+    border: 2px solid #94a3b8;
+    border-radius: 8px;
+    z-index: 20;
+    background: transparent;
+    box-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  }
+  
+  .punch-hole {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #2c2825;
+    background-image: radial-gradient(circle at 35% 35%, #3d3834, #1e1b18);
+    box-shadow: inset 1px 1px 3px rgba(0,0,0,0.6);
+  }
+
+  .washi-tape {
+    height: 25px;
+    background-color: rgba(245, 245, 220, 0.7);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transform: rotate(-2deg);
+    position: absolute;
+    z-index: 10;
+  }
+}
+
+.paper-bg::after {
+  display: none;
+}
+
+[data-theme="pixel"] {
+  letter-spacing: 0.05em;
+}
+
+[data-theme="pixel"] button,
+[data-theme="pixel"] .paper-bg,
+[data-theme="pixel"] .paper-darker {
+  border-style: solid;
+}
+
+
+@keyframes reveal-right {
+  0% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+@keyframes sign-pen-motion {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10% { transform: translate(0, 0) rotate(-10deg); opacity: 1; }
+  25% { transform: translate(100px, -20px) rotate(10deg); }
+  40% { transform: translate(150px, 15px) rotate(-15deg); }
+  55% { transform: translate(200px, -25px) rotate(20deg); }
+  70% { transform: translate(250px, 10px) rotate(-10deg); }
+  85% { transform: translate(300px, -5px) rotate(5deg); opacity: 1; }
+  100% { transform: translate(350px, 20px) rotate(0deg); opacity: 0; }
+}
+
+/* Global Animation & Interaction Smoothness */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
+}
+
+body {
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* PC and Desktop Responsive Layout Utilities */
+@layer utilities {
+  .pc-container {
+    width: 100%;
+    max-width: 1720px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  
+  @media (min-width: 1280px) {
+    .pc-container {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+
+  .pc-stat-value {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .pc-subtle-glow {
+    box-shadow: 0 0 25px -5px var(--border-color);
+  }
+}
+
+/* Hardware-Accelerated High-Performance Keyframes & Animations */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scaleUp {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.96, 0.96, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulseSubtle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale3d(1.02, 1.02, 1);
+  }
+}
+
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-slideDown {
+  animation: slideDown 0.22s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-scaleUp {
+  animation: scaleUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-cardFloat {
+  animation: cardFloat 4s ease-in-out infinite;
+}
+
+.smooth-spring {
+  transition: opacity 0.16s ease-out, box-shadow 0.16s ease-out, border-color 0.14s ease-out;
+}
+
+.smooth-interactive {
+  transition: background-color 0.14s ease-out, border-color 0.14s ease-out, box-shadow 0.14s ease-out;
+}
+
+.smooth-interactive:active {
+  transform: translateY(1px);
+}
+
+.hardware-accelerated {
+  backface-visibility: hidden;
+}
+
+.smooth-page-container {
+  contain: style;
+}
+
+/* Performance and Compositor Optimizations */
+.content-visibility-auto,
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 180px;
+}
+
+/* Crisp Tactile Micro-Interactions (Zero Subpixel Text Blur) */
+@keyframes shimmerSweep {
+  0% {
+    transform: translate3d(-100%, 0, 0) skewX(-15deg);
+  }
+  100% {
+    transform: translate3d(200%, 0, 0) skewX(-15deg);
+  }
+}
+
+.card-lift {
+  transition: border-color 0.14s ease-out, box-shadow 0.16s ease-out, background-color 0.14s ease-out;
+}
+
+.card-lift:hover {
+  border-color: color-mix(in srgb, var(--theme-accent) 50%, var(--border-color));
+}
+
+.card-lift:active {
+  transform: translateY(1px);
+}
+
+.stat-tabular,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.stagger-1 { animation-delay: 40ms; }
+.stagger-2 { animation-delay: 80ms; }
+.stagger-3 { animation-delay: 120ms; }
+.stagger-4 { animation-delay: 160ms; }
+.stagger-5 { animation-delay: 200ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadeIn,
+  .animate-slideUp,
+  .animate-slideDown,
+  .animate-scaleUp,
+  .animate-cardFloat {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
+  overscroll-behavior-y: none;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Eliminate 300ms tap delay and improve mobile button responsiveness */
+button,
+[role="button"],
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  transition: background-color 0.12s ease-out, border-color 0.12s ease-out, color 0.12s ease-out, opacity 0.12s ease-out;
+}
+
+button:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active {
+  opacity: 0.9;
+}
+
+/* Mobile Safe-Area Inset Utilities */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.px-safe {
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+/* Larger touch-friendly range slider thumbs on mobile/touch devices */
+@media (pointer: coarse) {
+  input[type="range"] {
+    min-height: 28px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+  }
+}
+
+/* Hide scrollbars cleanly while preserving momentum touch scrolling */
+.no-scrollbar,
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@media (min-width: 640px) {
+  .fm-hide-native-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .fm-hide-native-scroll::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+/* Mobile sticky bottom bar & responsive tab strip helpers */
+.sticky-mobile-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+}
+
+/* Editorial Football Dossier & Tactical Broadcast System */
+.dossier-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.dossier-rule {
+  border-color: var(--border-color);
+  opacity: 0.75;
+}
+
+.tabular-nums,
+table td,
+table th,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   SCOUT CAREER — 19-THEME ADAPTIVE DESIGN SYSTEM
+   Inherits active [data-theme] tokens (--card-radius, --btn-radius,
+   --paper-texture, --font-theme-display, --theme-accent, surface palette)
+   and applies each theme's authentic visual craft across all Scout screens.
+   ============================================================================ */
+
+.scout-theme-shell {
+  --scout-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --scout-modal-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+  --scout-surface-border: var(--border-color);
+  --scout-header-bg: var(--bg-secondary);
+  --scout-nav-bg: color-mix(in srgb, var(--bg-secondary) 84%, var(--bg-primary));
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-theme-sans);
+}
+
+.scout-theme-shell h1,
+.scout-theme-shell h2,
+.scout-theme-shell h3,
+.scout-theme-shell .scout-display-title {
+  font-family: var(--font-theme-display);
+}
+
+/* Command Header & Navigation Strip */
+.scout-theme-shell .scout-command-header {
+  background-color: var(--scout-header-bg);
+  border-top: 2px solid var(--theme-accent);
+  border-bottom: 1px solid var(--scout-surface-border);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--theme-accent) 16%, transparent);
+}
+
+.scout-theme-shell .scout-nav-bar {
+  background-color: var(--scout-nav-bg);
+  border-bottom: 1px solid var(--scout-surface-border);
+}
+
+.scout-theme-shell .scout-tab-btn {
+  border-radius: 0 !important;
+  position: relative;
+}
+
+.scout-theme-shell .scout-tab-btn[data-active="true"] {
+  background-color: color-mix(in srgb, var(--theme-accent) 10%, transparent);
+  color: var(--theme-accent);
+  border-bottom-color: var(--theme-accent);
+}
+
+/* Surfaces, Cards & Nested Panels (scoped cleanly without substring class scans) */
+.scout-theme-shell .scout-surface {
+  border-radius: var(--card-radius, 8px);
+  border-color: var(--scout-surface-border);
+  box-shadow: var(--scout-card-shadow);
+}
+
+.scout-theme-shell .scout-subsurface {
+  border-radius: calc(var(--card-radius, 8px) * 0.75);
+}
+
+.scout-theme-shell .scout-modal-frame {
+  border-radius: var(--card-radius, 10px);
+  border-color: var(--scout-surface-border);
+  background-color: var(--bg-primary);
+  box-shadow: var(--scout-modal-shadow);
+}
+
+/* Controls, Buttons & Inputs */
+.scout-theme-shell .scout-segmented-group {
+  border-radius: var(--btn-radius, 6px);
+  overflow: hidden;
+}
+
+.scout-theme-shell .scout-segmented-group > button {
+  border-radius: 0 !important;
+}
+
+.scout-theme-shell button:not(.scout-tab-btn):not(.scout-segmented-btn) {
+  border-radius: var(--btn-radius, 6px);
+}
+
+.scout-theme-shell input,
+.scout-theme-shell select,
+.scout-theme-shell textarea {
+  border-radius: var(--btn-radius, 6px);
+}
+
+.scout-theme-shell input:focus,
+.scout-theme-shell select:focus,
+.scout-theme-shell textarea:focus {
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-accent) 18%, transparent);
+}
+
+/* ---- Per-Theme Craft Signatures (All 19 Themes) ---- */
+
+/* 1. Vintage Paper & Sepia Ledger — archival dossier desk */
+[data-theme="paper"] .scout-theme-shell,
+[data-theme="sepia-ledger"] .scout-theme-shell {
+  --scout-card-shadow: 0 2px 6px rgba(68, 49, 25, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* 2. Press Gazette — crisp black broadsheet ink & offset print shadow */
+[data-theme="gazette"] .scout-theme-shell {
+  --scout-surface-border: #18181b;
+  --scout-card-shadow: 3px 3px 0px #18181b;
+  --scout-modal-shadow: 6px 6px 0px #18181b;
+}
+[data-theme="gazette"] .scout-theme-shell .scout-command-header {
+  border-top: 3px solid #18181b;
+  border-bottom: 2px solid #18181b;
+}
+
+/* 3. Tactical Blueprint — CAD schematic grid & cyan technical edges */
+[data-theme="blueprint"] .scout-theme-shell {
+  --scout-surface-border: rgba(56, 189, 248, 0.34);
+  --scout-card-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12), 0 6px 18px rgba(2, 10, 24, 0.45);
+}
+[data-theme="blueprint"] .scout-theme-shell .scout-command-header {
+  border-top-color: #38bdf8;
+  background-color: rgba(15, 29, 53, 0.94);
+}
+
+/* 4. Nordic Frost, Clean Alabaster & Modern Light Editions — airy elevation */
+[data-theme="frost"] .scout-theme-shell,
+[data-theme="alabaster"] .scout-theme-shell,
+[data-theme="chalk-white"] .scout-theme-shell,
+[data-theme="stadium-sky"] .scout-theme-shell,
+[data-theme="nordic-mist"] .scout-theme-shell,
+[data-theme="linen-morning"] .scout-theme-shell,
+[data-theme="sunlit-matchday"] .scout-theme-shell {
+  --scout-card-shadow: 0 3px 14px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --scout-modal-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+}
+
+/* 5. Pitch Turf Daylight, Academy Sage & Pavilion Claret — sunlit club styling */
+[data-theme="pitch-turf"] .scout-theme-shell,
+[data-theme="academy-sage"] .scout-theme-shell {
+  --scout-card-shadow: 0 2px 10px rgba(21, 128, 61, 0.08);
+  --scout-surface-border: #b7d7c2;
+}
+[data-theme="pitch-turf"] .scout-theme-shell .scout-command-header,
+[data-theme="academy-sage"] .scout-theme-shell .scout-command-header {
+  border-top: 3px solid var(--theme-accent);
+}
+[data-theme="pavilion-claret"] .scout-theme-shell {
+  --scout-card-shadow: 0 2px 10px rgba(159, 18, 57, 0.07);
+}
+[data-theme="pavilion-claret"] .scout-theme-shell .scout-command-header {
+  border-top: 3px solid #9f1239;
+}
+
+/* 6. Champions Gala Luxury & Golden Boot — velvet gold hairline craft */
+[data-theme="luxury"] .scout-theme-shell,
+[data-theme="golden-boot"] .scout-theme-shell {
+  --scout-surface-border: color-mix(in srgb, var(--theme-accent) 30%, var(--border-color));
+  --scout-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 color-mix(in srgb, var(--theme-accent) 16%, transparent);
+}
+
+/* 7. Synthwave, Cyberpunk & Deep Cosmos — crisp neon trim */
+[data-theme="synthwave"] .scout-theme-shell,
+[data-theme="cyberpunk"] .scout-theme-shell,
+[data-theme="cosmic"] .scout-theme-shell {
+  --scout-surface-border: color-mix(in srgb, var(--theme-accent) 36%, var(--border-color));
+  --scout-card-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px color-mix(in srgb, var(--theme-accent) 12%, transparent);
+}
+[data-theme="synthwave"] .scout-theme-shell .scout-command-header,
+[data-theme="cyberpunk"] .scout-theme-shell .scout-command-header {
+  box-shadow: 0 2px 18px color-mix(in srgb, var(--theme-accent) 22%, transparent);
+}
+
+/* 8. 8-Bit Retro Pixel — sharp stepped pixel borders & arcade depth */
+[data-theme="pixel"] .scout-theme-shell {
+  --scout-surface-border: #22c55e;
+  --scout-card-shadow: 3px 3px 0px #064e3b;
+  --scout-modal-shadow: 6px 6px 0px #064e3b;
+}
+[data-theme="pixel"] .scout-theme-shell .scout-command-header {
+  border-top: 3px solid #fde047;
+}
+
+/* 9. Carbon OLED — razor zero-blur true-black minimalism */
+[data-theme="carbon-oled"] .scout-theme-shell {
+  --scout-card-shadow: none;
+  --scout-surface-border: #242429;
+  --scout-header-bg: #08080a;
+  --scout-nav-bg: #040405;
+}
+
+/* 10. Matchday Crimson, Floodlight Navy, Emerald, Midnight Forest, Parchment Dark */
+[data-theme="crimson"] .scout-theme-shell,
+[data-theme="floodlight-navy"] .scout-theme-shell,
+[data-theme="emerald"] .scout-theme-shell,
+[data-theme="midnight-forest"] .scout-theme-shell,
+[data-theme="parchment-dark"] .scout-theme-shell {
+  --scout-card-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+/* Tutorial Narration Equalizer Indicator */
+@keyframes narrationEqBar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.narration-eq-bar {
+  transform-origin: bottom center;
+  animation: narrationEqBar 0.78s ease-in-out infinite;
+}
+
+.narration-eq-bar:nth-child(2) {
+  animation-delay: 0.18s;
+  animation-duration: 0.64s;
+}
+
+.narration-eq-bar:nth-child(3) {
+  animation-delay: 0.34s;
+  animation-duration: 0.86s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .narration-eq-bar {
+    animation: none;
+    transform: scaleY(0.75);
+  }
+}
+
+/* ============================================================================
+   GPU-COMPOSITED PANEL TRANSITIONS & SIMULATION LOADER MOTION
+   ============================================================================ */
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes simOverlayFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes simModalPop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale3d(0.97, 0.97, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes simPulseRing {
+  0% {
+    opacity: 0.7;
+    transform: scale3d(0.95, 0.95, 1);
+  }
+  70% {
+    opacity: 0;
+    transform: scale3d(1.18, 1.18, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale3d(1.18, 1.18, 1);
+  }
+}
+
+@keyframes simBarShimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(200%, 0, 0);
+  }
+}
+
+.panel-enter {
+  animation: panelEnter 145ms cubic-bezier(0.2, 0.9, 0.2, 1) backwards;
+}
+
+.sim-overlay-enter {
+  animation: simOverlayFade 150ms ease-out both;
+}
+
+.sim-modal-enter {
+  animation: simModalPop 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sim-pulse-ring {
+  animation: simPulseRing 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.sim-bar-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+  animation: simBarShimmer 1.15s linear infinite;
+}
+
+.progress-smooth {
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-interactive {
+  transition: transform 130ms cubic-bezier(0.2, 0.9, 0.2, 1), border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.card-interactive:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-enter,
+  .sim-overlay-enter,
+  .sim-modal-enter,
+  .sim-pulse-ring,
+  .sim-bar-shimmer {
+    animation: none !important;
+  }
+  .card-interactive:hover {
+    transform: none !important;
+  }
+}
+
+/* User-toggled accessibility & layout preferences */
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-compact-tables="true"] table th,
+html[data-compact-tables="true"] table td {
+  padding-top: 0.3rem !important;
+  padding-bottom: 0.3rem !important;
+  font-size: 0.72rem !important;
+}
+
+html[data-ui-scale="compact"] {
+  font-size: 14.5px;
+}
+
+html[data-ui-scale="large"] {
+  font-size: 17px;
+}
+
+/* ============================================================================
+   Football Legacy Signature Controls — Asymmetric Stadium-Cut Geometry
+   Adapts cleanly across all 26 light, dark, vintage, and OLED themes.
+   ============================================================================ */
+.fl-dock {
+  display: inline-flex;
+  align-items: stretch;
+  background: color-mix(in srgb, var(--bg-secondary) 82%, var(--bg-primary));
+  border: 1px solid var(--border-color);
+  border-radius: 12px 5px 12px 5px;
+  padding: 3px;
+  gap: 2px;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 30%, transparent),
+    0 2px 6px -2px rgba(0, 0, 0, 0.08);
+}
+
+.fl-dock-divider {
+  width: 1px;
+  align-self: center;
+  height: 18px;
+  background: color-mix(in srgb, var(--border-color) 85%, transparent);
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+.fl-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  height: 32px;
+  border-radius: 9px 4px 9px 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fl-dock-btn:hover,
+.fl-dock-btn[data-active="true"] {
+  background: var(--bg-primary);
+  border-color: color-mix(in srgb, var(--theme-accent) 42%, var(--border-color));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 36%, transparent),
+    0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.fl-dock-btn:active {
+  transform: translateY(1px);
+}
+
+.fl-dock-btn .fl-icon-chip {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.fl-dock-btn:hover .fl-icon-chip {
+  transform: scale(1.06);
+  background: color-mix(in srgb, var(--theme-accent) 18%, var(--bg-secondary));
+}
+
+.fl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  min-height: 36px;
+  border-radius: 11px 4px 11px 4px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--bg-primary) 94%, var(--bg-secondary));
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 36%, transparent),
+    0 2px 0 color-mix(in srgb, var(--border-color) 75%, transparent);
+  transition:
+    transform 130ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 130ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 140ms ease;
+}
+
+.fl-btn:hover {
+  border-color: color-mix(in srgb, var(--theme-accent) 65%, var(--border-color));
+  background: var(--bg-primary);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 42%, transparent),
+    0 3px 0 color-mix(in srgb, var(--theme-accent) 32%, var(--border-color)),
+    0 6px 14px -6px rgba(0, 0, 0, 0.14);
+}
+
+.fl-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.08),
+    0 0 0 transparent;
+}
+
+.fl-btn-compact {
+  min-height: 29px;
+  height: 29px;
+  padding: 0 10px;
+  font-size: 11px;
+  gap: 6px;
+  border-radius: 9px 4px 9px 4px;
+}
+
+.fl-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px 4px 10px 4px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--bg-primary) 94%, var(--bg-secondary));
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 34%, transparent),
+    0 2px 0 color-mix(in srgb, var(--border-color) 75%, transparent);
+  transition:
+    transform 130ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease,
+    box-shadow 130ms ease;
+}
+
+.fl-btn-icon:hover {
+  color: var(--text-primary);
+  border-color: color-mix(in srgb, var(--theme-accent) 65%, var(--border-color));
+  background: var(--bg-primary);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 42%, transparent),
+    0 3px 0 color-mix(in srgb, var(--theme-accent) 32%, var(--border-color));
+}
+
+.fl-btn-icon:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.fl-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 16px;
+  min-height: 36px;
+  border-radius: 11px 4px 11px 4px;
+  border: 1px solid color-mix(in srgb, var(--theme-accent) 85%, #000000);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--theme-accent) 92%, #ffffff) 0%,
+    var(--theme-accent) 100%
+  );
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 0 color-mix(in srgb, var(--theme-accent) 65%, #000000);
+  transition:
+    transform 130ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms ease,
+    box-shadow 130ms ease;
+}
+
+.fl-btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 3px 0 color-mix(in srgb, var(--theme-accent) 65%, #000000),
+    0 6px 16px -6px color-mix(in srgb, var(--theme-accent) 55%, transparent);
+}
+
+.fl-btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.fl-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.fl-icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px 3px 7px 3px;
+  background: color-mix(in srgb, var(--theme-accent) 11%, var(--bg-secondary));
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.fl-icon-chip-lg {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px 4px 10px 4px;
+  border: 1px solid color-mix(in srgb, var(--theme-accent) 22%, var(--border-color));
+  background: color-mix(in srgb, var(--theme-accent) 10%, var(--bg-primary));
+}
+
+.fl-status-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 29px;
+  padding: 0 10px;
+  border-radius: 9px 4px 9px 4px;
+  border: 1px solid var(--border-color);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 28%, transparent);
+}
+
+.fl-dropdown {
+  border-radius: 14px 5px 14px 5px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 30%, transparent),
+    0 18px 38px -12px rgba(0, 0, 0, 0.24);
+}
+
+.fl-mobile-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 46px;
+  border-radius: 10px 4px 10px 4px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--bg-primary) 94%, var(--bg-secondary));
+  color: var(--text-secondary);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 30%, transparent),
+    0 2px 0 color-mix(in srgb, var(--border-color) 70%, transparent);
+  transition: transform 120ms ease, border-color 140ms ease, color 140ms ease;
+  cursor: pointer;
+}
+
+.fl-mobile-tile:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.fl-btn:focus-visible,
+.fl-dock-btn:focus-visible,
+.fl-btn-icon:focus-visible,
+.fl-btn-primary:focus-visible,
+.fl-mobile-tile:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
+}
+
+/* Eliminate expensive full-screen GPU backdrop-filter readback on modal scrims */
+.fixed.inset-0.backdrop-blur-xs,
+.fixed.inset-0.backdrop-blur-sm,
+.fixed.inset-0.backdrop-blur-md,
+.fixed.inset-0.backdrop-blur-lg {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-btn,
+  .fl-dock-btn,
+  .fl-btn-icon,
+  .fl-btn-primary,
+  .fl-mobile-tile {
+    transition: none !important;
+  }
+}
+
+

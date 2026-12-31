@@ -1,0 +1,6 @@
+{
+  "name": "Football Legacy",
+  "description": "Browser-based football legacy simulation game. Draft attributes from legendary players, manage career progression and relationships, and simulate a complete career to reach GOAT status.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
